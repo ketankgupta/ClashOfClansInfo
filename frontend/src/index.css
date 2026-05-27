@@ -122,3 +122,439 @@ button:hover {
 
 .badge.win { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
 .badge.loss { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+
+/* ==========================================================================
+   🏆 PREMIUM LEADERBOARDS & STATS STYLING
+   ========================================================================== */
+
+.leaderboard-container {
+  background: rgba(26, 26, 35, 0.6) !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1.5rem;
+}
+
+.leaderboard-header h2 {
+  font-size: 2.25rem;
+  background: linear-gradient(135deg, var(--primary) 0%, #fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Glassmorphic Tab/Segment Selector */
+.segment-selector {
+  display: flex;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 0.35rem;
+  margin-bottom: 1.5rem;
+  gap: 0.25rem;
+  max-width: 500px;
+}
+
+.segment-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 550;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.segment-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.segment-btn.active {
+  background: var(--primary);
+  color: #000;
+  box-shadow: 0 4px 14px rgba(252, 203, 68, 0.3);
+}
+
+/* Search Bar styling */
+.search-bar-container {
+  position: relative;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 3.25rem !important;
+  background: rgba(0, 0, 0, 0.15) !important;
+  height: 54px;
+  border-radius: 12px;
+}
+
+/* Grid Lists for Locations and Leagues */
+.leaderboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.leaderboard-item-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.leaderboard-item-card:hover {
+  transform: translateY(-4px);
+  background: rgba(252, 203, 68, 0.04);
+  border-color: rgba(252, 203, 68, 0.4);
+  box-shadow: 0 6px 20px rgba(252, 203, 68, 0.08);
+}
+
+.leaderboard-item-card h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.league-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.location-flag-placeholder {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.details-link {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.25s;
+}
+
+.leaderboard-item-card:hover .details-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Detail Rankings Navigation & View */
+.rankings-view {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.rankings-header-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1.5rem;
+}
+
+.back-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 0.6rem 1.2rem;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.view-title-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.view-title-block h3 {
+  font-size: 1.75rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+.inline-icon {
+  color: var(--primary);
+}
+
+.season-selector-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.season-selector-container label {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.season-select {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.season-select:focus {
+  border-color: var(--primary);
+}
+
+/* Sub-selector for Clans and Players toggles */
+.ranking-sub-selector {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  padding: 0.3rem;
+  border-radius: 10px;
+  max-width: 360px;
+  margin-bottom: 1.5rem;
+  gap: 0.25rem;
+}
+
+.sub-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 550;
+  transition: all 0.25s;
+}
+
+.sub-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sub-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(252, 203, 68, 0.25);
+}
+
+/* Beautiful custom Table layout */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.clash-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.clash-table th {
+  background: rgba(26, 26, 35, 0.9);
+  padding: 1.15rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--glass-border);
+}
+
+.clash-table td {
+  padding: 1.15rem 1.5rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--glass-border);
+  vertical-align: middle;
+  color: #dfdfe6;
+}
+
+.table-row-hover:hover {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.row-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.row-badge {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.main-name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.sub-clan-name {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.tag-column {
+  font-family: monospace;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.lvl-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Rank Badges */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 24px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 99px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.rank-badge.gold {
+  background: linear-gradient(135deg, #ffe066 0%, #d4af37 100%);
+  color: #000;
+}
+
+.rank-badge.silver {
+  background: linear-gradient(135deg, #e6e6e6 0%, #a6a6a6 100%);
+  color: #000;
+}
+
+.rank-badge.bronze {
+  background: linear-gradient(135deg, #dfa87a 0%, #ad6d3d 100%);
+  color: #fff;
+}
+
+.rank-number {
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-left: 0.5rem;
+}
+
+/* Score Columns */
+.score-column {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.score-column.trophies {
+  color: #ffb84d; /* Warm Trophy Orange/Gold */
+}
+
+.score-column.points {
+  color: #4da6ff; /* Shield Blue */
+}
+
+/* Custom CSS Spinner Loader */
+.loading-spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--glass-border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.empty-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

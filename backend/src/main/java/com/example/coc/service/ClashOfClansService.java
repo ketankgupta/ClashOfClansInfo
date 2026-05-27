@@ -125,7 +125,8 @@ public class ClashOfClansService {
                 .uri("/leagues")
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LEAGUES_ALL", "LEAGUES", data));
+                .doOnNext(data -> saveCache("LEAGUES_ALL", "LEAGUES", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LEAGUES_ALL", "LEAGUES", MockDataProvider::getMockLeagues));
     }
 
     public Mono<Map> getLeague(String leagueId) {
@@ -133,7 +134,8 @@ public class ClashOfClansService {
                 .uri("/leagues/{leagueId}", leagueId)
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LEAGUE_" + leagueId, "LEAGUE", data));
+                .doOnNext(data -> saveCache("LEAGUE_" + leagueId, "LEAGUE", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LEAGUE_" + leagueId, "LEAGUE", () -> MockDataProvider.getMockLeague(leagueId)));
     }
 
     public Mono<Map> getLeagueSeasons(String leagueId) {
@@ -141,7 +143,8 @@ public class ClashOfClansService {
                 .uri("/leagues/{leagueId}/seasons", leagueId)
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LEAGUE_SEASONS_" + leagueId, "LEAGUE_SEASONS", data));
+                .doOnNext(data -> saveCache("LEAGUE_SEASONS_" + leagueId, "LEAGUE_SEASONS", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LEAGUE_SEASONS_" + leagueId, "LEAGUE_SEASONS", () -> MockDataProvider.getMockLeagueSeasons(leagueId)));
     }
 
     public Mono<Map> getLeagueSeasonRankings(String leagueId, String seasonId, String type) {
@@ -151,7 +154,9 @@ public class ClashOfClansService {
                 .retrieve()
                 .bodyToMono(Map.class)
                 .doOnNext(data -> saveCache("LEAGUE_RANKING_" + leagueId + "_" + seasonId + "_" + type,
-                        "LEAGUE_RANKING", data));
+                        "LEAGUE_RANKING", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LEAGUE_RANKING_" + leagueId + "_" + seasonId + "_" + type,
+                        "LEAGUE_RANKING", () -> MockDataProvider.getMockLeagueSeasonRankings(leagueId, seasonId, type)));
     }
 
     public Mono<Map> getWarLeagues() {
@@ -177,7 +182,8 @@ public class ClashOfClansService {
                 .uri("/locations")
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LOCATIONS_ALL", "LOCATIONS", data));
+                .doOnNext(data -> saveCache("LOCATIONS_ALL", "LOCATIONS", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LOCATIONS_ALL", "LOCATIONS", MockDataProvider::getMockLocations));
     }
 
     public Mono<Map> getLocation(String locationId) {
@@ -185,23 +191,18 @@ public class ClashOfClansService {
                 .uri("/locations/{locationId}", locationId)
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LOCATION_" + locationId, "LOCATION", data));
+                .doOnNext(data -> saveCache("LOCATION_" + locationId, "LOCATION", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LOCATION_" + locationId, "LOCATION", () -> MockDataProvider.getMockLocation(locationId)));
     }
 
     public Mono<Map> getLocationRankings(String locationId, String rankingId) {
         // rankingId: "clans", "players", "clans-versus", "players-versus", "capitals"
-        // Note: API paths vary slightly, mapping simplified for brevity, adjusting
-        // below:
-        // /locations/{locationId}/rankings/clans
-        // /locations/{locationId}/rankings/players
-        // /locations/{locationId}/rankings/clans-versus
-        // /locations/{locationId}/rankings/players-versus
-        // /locations/{locationId}/rankings/capitals
         return webClient.get()
                 .uri("/locations/{locationId}/rankings/{rankingId}", locationId, rankingId)
                 .retrieve()
                 .bodyToMono(Map.class)
-                .doOnNext(data -> saveCache("LOC_RANKING_" + locationId + "_" + rankingId, "LOC_RANKING", data));
+                .doOnNext(data -> saveCache("LOC_RANKING_" + locationId + "_" + rankingId, "LOC_RANKING", data))
+                .onErrorResume(throwable -> getFromCacheOrMock("LOC_RANKING_" + locationId + "_" + rankingId, "LOC_RANKING", () -> MockDataProvider.getMockLocationRankings(locationId, rankingId)));
     }
 
     // --- Gold Pass ---
@@ -246,5 +247,23 @@ public class ClashOfClansService {
             return "#" + tag;
         }
         return tag;
+    }
+
+    private Mono<Map> getFromCacheOrMock(String id, String type, java.util.function.Supplier<Map<String, Object>> mockSupplier) {
+        return Mono.fromCallable(() -> repository.findById(id))
+                .subscribeOn(reactor.core.scheduler.Schedulers.boundedElastic())
+                .flatMap(opt -> {
+                    if (opt.isPresent()) {
+                        return Mono.just((Map) opt.get().getData());
+                    } else {
+                        Map<String, Object> mockData = mockSupplier.get();
+                        saveCache(id, type, mockData);
+                        return Mono.just((Map) mockData);
+                    }
+                })
+                .onErrorResume(e -> {
+                    System.err.println("Cache query failed, returning direct mock: " + e.getMessage());
+                    return Mono.just((Map) mockSupplier.get());
+                });
     }
 }
